@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALLEL COMICS — Comic Books That Teach Kids Difficult Subjects</title>
+  <!-- Google Fonts: Bangers & Fredoka for Comic Display, Plus Jakarta Sans for Clean Readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'comic-paper': '#FFFDF7',
+            'comic-cream': '#FFF8E7',
+            'comic-ink': '#111827',
+            'comic-gold': '#F59E0B',
+            'comic-navy': '#1E3A8A',
+            'comic-crimson': '#DC2626',
+            'comic-emerald': '#16A34A',
+            'comic-cyan': '#0284C7',
+            'comic-orange': '#EA580C',
+            'comic-purple': '#7C3AED',
+            'comic-teal': '#0D9488',
+          },
+          fontFamily: {
+            comic: ['"Fredoka"', '"Bangers"', 'cursive', 'sans-serif'],
+            display: ['"Bangers"', '"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'comic-sm': '4px 4px 0px #111827',
+            'comic': '6px 6px 0px #111827',
+            'comic-gold': '6px 6px 0px #F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF7;
+      color: #111827;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Comic Halftone Dot Patterns */
+    .bg-halftone-paper {
+      background-color: #FFFDF7;
+      background-image: radial-gradient(rgba(17, 24, 39, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .bg-halftone-gold {
+      background-color: #FEF3C7;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.22) 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    .bg-halftone-navy {
+      background-color: #1E3A8A;
+      background-image: radial-gradient(rgba(245, 158, 11, 0.18) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+
+    /* Graphic Novel Panel Frame & Hard Offset Shadows */
+    .comic-panel {
+      border: 3px solid #111827;
+      box-shadow: 6px 6px 0px #111827;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .comic-panel-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px #111827;
+    }
+
+    /* Tactile Comic Action Button */
+    .comic-btn {
+      border: 3px solid #111827;
+      box-shadow: 4px 4px 0px #111827;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .comic-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 6px 6px 0px #111827;
+    }
+    .comic-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111827;
+    }
+
+    /* Speech Bubble Tail for Parent Hook */
+    .speech-bubble {
+      position: relative;
+      border: 3px solid #111827;
+      box-shadow: 6px 6px 0px #111827;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 32px;
+      border-width: 16px 16px 0 0;
+      border-style: solid;
+      border-color: #111827 transparent transparent transparent;
+    }
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 35px;
+      border-width: 11px 11px 0 0;
+      border-style: solid;
+      border-color: #FFFFFF transparent transparent transparent;
+      z-index: 1;
+    }
+
+    /* Hide scrollbar cleanly on horizontal thumbnail strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-comic-gold selection:text-comic-ink">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVBAR                                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-comic-paper/95 backdrop-blur-md border-b-[3px] border-comic-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+      
+      <!-- Brand Mark: HALLEL COMICS + Comic Emblem -->
+      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-comic-gold border-[3px] border-comic-ink shadow-comic-sm flex items-center justify-center transition-transform group-hover:-rotate-6">
+          <span class="font-display text-2xl tracking-wider text-comic-ink leading-none">H</span>
+        </div>
+        <span class="font-comic font-bold text-xl sm:text-2xl tracking-wide text-comic-ink">HALLEL COMICS</span>
+      </a>
+
+      <!-- Navigation & Primary CTAs -->
+      <div class="flex items-center gap-3 sm:gap-6">
+        <a href="#books" class="hidden md:inline-block text-sm font-extrabold text-comic-ink hover:text-comic-crimson transition-colors">
+          The 5 Books
+        </a>
+        <button type="button" onclick="openSchoolModal()" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-white hover:bg-comic-cream border-[2.5px] border-comic-ink text-xs font-extrabold uppercase tracking-wide text-comic-ink transition-colors">
+          School Packs
+        </button>
+        <a id="navStorefrontBtn" href="https://www.lulu.com/search?contributor=Hallel+Comics" target="_blank" rel="noopener noreferrer" class="comic-btn bg-comic-gold hover:bg-amber-400 px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 font-extrabold text-xs sm:text-sm text-comic-ink">
+          <span>Shop on Lulu</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION (ABOVE THE FOLD — PARENT HOOK + FLAGSHIP COVERS)      -->
+  <!-- ===================================================================== -->
+  <section class="border-b-[3px] border-comic-ink bg-halftone-gold py-10 sm:py-14 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      
+      <!-- Left Column: Parent Hook Speech Bubble + Headline + CTAs -->
+      <div class="lg:col-span-7 space-y-6">
+        
+        <!-- Parent Hook Speech Bubble Card -->
+        <div class="speech-bubble bg-white rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center gap-2 mb-2.5">
+            <span class="px-2.5 py-0.5 rounded-md bg-comic-gold border-2 border-comic-ink text-[11px] font-extrabold uppercase tracking-wider text-comic-ink">
+              ★★★★★ Parent Story
+            </span>
+          </div>
+          <blockquote class="text-sm sm:text-[15px] font-semibold text-slate-800 leading-relaxed">
+            "My boy hates maths and is struggling with learning it. He keeps failing it. I have gotten him several lesson teachers and maths programs but it's still the same. But he likes visually colorful things and it is brilliant that someone took the time to present maths concept in a way my boy will be happy to learn. Comic book stories are a good way to present maths concepts" <span class="font-extrabold text-comic-orange not-italic">— Parent</span>
+          </blockquote>
+        </div>
+
+        <!-- High-Converting Headline & Subheadline -->
+        <div class="pt-2">
+          <h1 class="font-comic font-bold text-3xl sm:text-5xl text-comic-ink leading-[1.08]">
+            Kids don’t hate hard subjects.<br>
+            <span class="text-comic-crimson">They hate boring textbooks.</span>
+          </h1>
+          <p class="mt-3.5 text-base sm:text-lg font-medium text-slate-800 leading-relaxed max-w-2xl">
+            Full-color comic books that turn <strong class="text-comic-orange font-extrabold">Maths</strong>, <strong class="text-comic-cyan font-extrabold">Coding</strong>, and <strong class="text-comic-teal font-extrabold">Teen Life Skills</strong> into visual stories kids actually want to read.
+          </p>
+        </div>
+
+        <!-- Two Clear Action Buttons -->
+        <div class="space-y-2.5 pt-1">
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#books" class="comic-btn bg-comic-crimson hover:bg-red-700 text-white font-comic font-bold text-base sm:text-lg tracking-wide px-7 py-3.5 rounded-xl inline-flex items-center gap-2">
+              <span>Explore the 5 Books</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <button type="button" onclick="openLookInside('super-maths-heroes', 'pages', 0)" class="comic-btn bg-white hover:bg-comic-cream text-comic-ink font-comic font-bold text-base sm:text-lg tracking-wide px-6 py-3.5 rounded-xl inline-flex items-center gap-2">
+              <span>Peek Inside a Page</span>
+              <span aria-hidden="true">📖</span>
+            </button>
+          </div>
+          <p class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 rounded-full bg-comic-emerald"></span>
+            <span>Official hardcover &amp; print editions fulfilled worldwide via Lulu Bookstore.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Visual Hero Stack of 3 Flagship Cover Thumbnails -->
+      <div class="lg:col-span-5">
+        <div class="comic-panel bg-comic-navy rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between border-b-2 border-blue-700/70 pb-3 mb-5">
+            <span class="text-xs font-extrabold text-comic-gold uppercase tracking-wider">Click Any Cover to Read Sample Pages</span>
+            <span class="px-2 py-0.5 rounded bg-comic-gold text-comic-ink text-[11px] font-extrabold">Ages 5–19</span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 items-end pt-2 pb-1">
+            <!-- Flagship 1: Super Mathematics Heroes -->
+            <button type="button" onclick="openLookInside('super-maths-heroes', 'pages', 0)" class="group text-left focus:outline-none transform -rotate-3 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div id="heroCoverMaths" class="aspect-[3/4] rounded-xl border-[3px] border-comic-ink shadow-[4px_4px_0px_#F59E0B] overflow-hidden bg-amber-100 relative">
+                <img
+                  src="images/maths-cover.jpg"
+                  alt="Super Mathematics Heroes Cover"
+                  class="w-full h-full object-cover object-top"
+                  onerror="handleCoverFallback(this, 'images/maths-cover.jpg', 'Super Maths', 'bg-comic-orange')"
+                />
+              </div>
+              <span class="mt-2 block font-comic font-bold text-xs text-white group-hover:text-comic-gold truncate">Super Maths</span>
+            </button>
+
+            <!-- Flagship 2: Super Code Kids! Part One: HTML -->
+            <button type="button" onclick="openLookInside('super-code-html', 'pages', 0)" class="group text-left focus:outline-none transform -translate-y-3 hover:-translate-y-5 transition-all duration-300 z-10">
+              <div id="heroCoverCode" class="aspect-[3/4] rounded-xl border-[3px] border-comic-ink shadow-[5px_5px_0px_#16A34A] overflow-hidden bg-slate-900 relative">
+                <img
+                  src="images/code-html-cover.png"
+                  alt="Super Code Kids! Part One: HTML Cover"
+                  class="w-full h-full object-cover object-right"
+                  onerror="handleCoverFallback(this, 'images/code-html-cover.png', 'Super Code Kids!', 'bg-comic-emerald')"
+                />
+              </div>
+              <span class="mt-2 block font-comic font-bold text-xs text-comic-gold truncate">Super Code Kids!</span>
+            </button>
+
+            <!-- Flagship 3: Super Teen Life -->
+            <button type="button" onclick="openLookInside('super-teen-life', 'pages', 0)" class="group text-left focus:outline-none transform rotate-3 hover:rotate-0 hover:-translate-y-2 transition-all duration-300">
+              <div id="heroCoverTeen" class="aspect-[3/4] rounded-xl border-[3px] border-comic-ink shadow-[4px_4px_0px_#0D9488] overflow-hidden bg-purple-950 relative">
+                <img
+                  src="images/teen-cover.png"
+                  alt="Super Teen Life Cover"
+                  class="w-full h-full object-cover object-right"
+                  onerror="handleCoverFallback(this, 'images/teen-cover.png', 'Super Teen Life', 'bg-comic-purple')"
+                />
+              </div>
+              <span class="mt-2 block font-comic font-bold text-xs text-white group-hover:text-teal-300 truncate">Super Teen Life</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. THREE PUNCHY VALUE PILLARS (1-LINE SCANNABLE CARDS)                -->
+  <!-- ===================================================================== -->
+  <section class="bg-white border-b-[3px] border-comic-ink py-8 sm:py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+      
+      <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 border-[3px] border-comic-ink shadow-comic-sm">
+        <div class="font-comic font-bold text-lg text-comic-orange">1. Visual Stories, Zero Lectures</div>
+        <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-800">
+          Concepts click through characters and real-life scenes, not dry memorization.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-sky-50 border-[3px] border-comic-ink shadow-comic-sm">
+        <div class="font-comic font-bold text-lg text-comic-cyan">2. Built for Ages 5–19</div>
+        <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-800">
+          Age-tailored editions covering elementary math, real web coding, and teen confidence.
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50 border-[3px] border-comic-ink shadow-comic-sm">
+        <div class="font-comic font-bold text-lg text-comic-emerald">3. Confidence That Lasts</div>
+        <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-800">
+          Kids go from avoiding tough subjects to asking for the next chapter.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MEET THE 5 BOOKS GRID (#books)                                     -->
+  <!-- ===================================================================== -->
+  <main id="books" class="bg-halftone-paper py-14 sm:py-18 border-b-[3px] border-comic-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-lg bg-comic-gold border-2 border-comic-ink text-xs font-extrabold uppercase tracking-wider mb-2">
+          Choose Your Child’s Next Adventure
+        </span>
+        <h2 class="font-comic font-bold text-3xl sm:text-5xl text-comic-ink">
+          MEET THE 5 BOOKS
+        </h2>
+        <p class="mt-2 text-sm sm:text-base font-medium text-slate-700">
+          Flip through real sample pages inside any book below, or order directly on our official Lulu Bookstore.
+        </p>
+      </div>
+
+      <!-- 5-Book Grid -->
+      <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated cleanly via JS -->
+      </div>
+
+      <!-- Fulfillment Trust Banner -->
+      <div class="mt-10 text-center">
+        <p class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-[2.5px] border-comic-ink shadow-comic-sm text-xs font-extrabold text-comic-ink">
+          <span class="text-comic-emerald">✓</span>
+          <span>Official hardcover &amp; print editions fulfilled worldwide via Lulu Bookstore.</span>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. COMPLETE HOME LEARNING SETS & SCHOOL PACK BANNER                   -->
+  <!-- ===================================================================== -->
+  <section id="schools" class="bg-halftone-navy text-white py-14 sm:py-18 border-b-[3px] border-comic-ink">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-comic-gold text-comic-ink border-2 border-comic-ink font-extrabold text-xs uppercase tracking-wider mb-2">
+          Home Bundles &amp; Classroom Editions
+        </span>
+        <h2 class="font-comic font-bold text-3xl sm:text-4xl text-white">
+          Complete Home Learning Sets &amp; School Packs
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Card 1: Full 5-Book & 3-Book Coding Trilogy Collection on Lulu -->
+        <div class="comic-panel bg-comic-paper text-comic-ink rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-comic-gold">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-comic-gold border-2 border-comic-ink text-xs font-extrabold uppercase">
+              Home Learning Sets
+            </span>
+            <h3 class="font-comic font-bold text-2xl sm:text-3xl mt-3">
+              Collect All 5 Books or the 3-Book Coding Trilogy
+            </h3>
+            <p class="mt-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+              Give your child a complete visual learning library—combining <strong>Super Mathematics Heroes</strong>, the step-by-step <strong>Super Code Kids! Trilogy</strong> (HTML, CSS &amp; JavaScript), and <strong>Super Teen Life</strong> on Lulu Bookstore.
+            </p>
+          </div>
+
+          <div class="mt-6 space-y-2.5">
+            <a id="collectionStorefrontBtn" href="https://www.lulu.com/search?contributor=Hallel+Comics" target="_blank" rel="noopener noreferrer" class="w-full comic-btn bg-comic-crimson hover:bg-red-700 text-white font-comic font-bold text-base sm:text-lg py-3.5 rounded-xl inline-flex items-center justify-center gap-2">
+              <span>Shop Full Collection on Lulu</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p class="text-[11px] font-bold text-slate-600 text-center">
+              Official hardcover &amp; print editions fulfilled worldwide via Lulu Bookstore.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: School & Youth Club Pack Card -->
+        <div class="comic-panel bg-slate-900 text-white rounded-3xl p-7 sm:p-8 flex flex-col justify-between shadow-[6px_6px_0px_#16A34A]">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-comic-emerald text-white border-2 border-comic-ink text-xs font-extrabold uppercase">
+              Schools &amp; Youth Clubs
+            </span>
+            <h3 class="font-comic font-bold text-2xl sm:text-3xl mt-3 text-comic-gold">
+              Classroom Sets That Spark Instant Curiosity
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-200 leading-relaxed">
+              Equip your school library, STEM coding club, or teen mentorship program with visual comic books students actually enjoy reading. Request bulk classroom sets directly from our team.
+            </p>
+          </div>
+
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <button type="button" onclick="openSchoolModal()" class="flex-1 comic-btn bg-comic-gold hover:bg-amber-400 text-comic-ink font-comic font-bold text-base py-3.5 rounded-xl">
+              Request School / Club Pack →
+            </button>
+            <a href="mailto:hello@hallelcomics.com?subject=Hallel%20Comics%20School%20%26%20Club%20Pack%20Inquiry" class="comic-btn bg-white hover:bg-comic-cream text-comic-ink font-extrabold text-xs uppercase px-5 py-3.5 rounded-xl inline-flex items-center justify-center">
+              Email Us
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. COMPACT FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-comic-ink text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-comic-gold border-2 border-white flex items-center justify-center">
+          <span class="font-display text-lg text-comic-ink">H</span>
+        </div>
+        <div>
+          <span class="font-comic font-bold text-xl tracking-wide text-white block leading-none">HALLEL COMICS</span>
+          <span class="text-xs text-slate-400">Official hardcover &amp; print editions fulfilled worldwide via Lulu Bookstore.</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-bold">
+        <a href="#books" class="text-slate-300 hover:text-comic-gold transition-colors">The 5 Books</a>
+        <button type="button" onclick="openSchoolModal()" class="text-slate-300 hover:text-comic-gold transition-colors">School Packs</button>
+        <a id="footerStorefrontBtn" href="https://www.lulu.com/search?contributor=Hallel+Comics" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-comic-gold text-comic-ink font-extrabold hover:bg-amber-400 transition-colors inline-flex items-center gap-1">
+          <span>Shop on Lulu</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 7. INTERACTIVE 'LOOK INSIDE' MULTI-PAGE COMIC SAMPLE SLIDER MODAL     -->
+  <!-- ===================================================================== -->
+  <div id="lookInsideModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-comic-ink/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+    <div class="comic-panel bg-comic-paper rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[95vh] flex flex-col overflow-hidden relative">
+      
+      <!-- Modal Header: Title, Age Badge, Mode Tabs & Close Button -->
+      <div class="bg-comic-paper border-b-[3px] border-comic-ink px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modalAgeBadge" class="px-2.5 py-0.5 rounded-md bg-comic-gold border-2 border-comic-ink text-xs font-extrabold uppercase shrink-0">Ages 5–16</span>
+          <h3 id="modalBookTitle" class="font-comic font-bold text-lg sm:text-2xl text-comic-ink truncate">Super Mathematics Heroes</h3>
+        </div>
+
+        <div class="flex items-center gap-2.5 ml-auto">
+          <!-- View-Mode Switcher Tabs -->
+          <div class="inline-flex rounded-xl border-[2.5px] border-comic-ink overflow-hidden bg-white shadow-[2px_2px_0px_#111827]">
+            <button type="button" id="tabSamplePages" onclick="switchModalView('pages')" class="px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-comic-ink text-comic-gold">
+              Sample Pages (5)
+            </button>
+            <button type="button" id="tabFullCover" onclick="switchModalView('cover')" class="px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-white text-comic-ink hover:bg-comic-cream">
+              Full Wrap Cover
+            </button>
+          </div>
+
+          <!-- Close Modal Button -->
+          <button type="button" onclick="closeLookInside()" aria-label="Close modal" class="comic-btn bg-comic-crimson hover:bg-red-700 text-white w-9 h-9 rounded-xl font-extrabold flex items-center justify-center shrink-0">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-halftone-paper">
+        
+        <!-- VIEW A: MULTI-PAGE COMIC SAMPLE SLIDER -->
+        <div id="samplePagesView" class="space-y-4">
+          
+          <!-- Page Indicator & Caption Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white border-[2.5px] border-comic-ink rounded-xl px-4 py-2.5 shadow-comic-sm">
+            <span id="pageIndicatorText" class="px-2.5 py-0.5 rounded-md bg-comic-gold border-2 border-comic-ink text-xs font-extrabold text-comic-ink">
+              Page 1 of 5
+            </span>
+            <span id="pageCaptionText" class="text-xs sm:text-sm font-extrabold text-comic-ink">
+              Meet Ms. Diameter — Geometry Hero Intro
+            </span>
+            <span class="hidden sm:inline text-[11px] font-bold text-slate-500">
+              Swipe or use ← → keys
+            </span>
+          </div>
+
+          <!-- Main Comic Page Viewport with Prev/Next Arrows & Swipe Zone -->
+          <div id="sliderTouchZone" class="relative flex items-center justify-center bg-slate-900 border-[3px] border-comic-ink rounded-2xl shadow-comic overflow-hidden min-h-[340px] sm:min-h-[460px] select-none">
+            
+            <!-- Previous Button (‹) -->
+            <button type="button" onclick="prevSlide()" aria-label="Previous sample page" class="comic-btn absolute left-2.5 sm:left-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-comic-gold hover:bg-amber-400 text-comic-ink font-comic font-bold text-2xl sm:text-3xl flex items-center justify-center">
+              ‹
+            </button>
+
+            <!-- Active Page Image Container -->
+            <div id="activeSlideContainer" class="w-full flex items-center justify-center p-2 sm:p-4">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Next Button (›) -->
+            <button type="button" onclick="nextSlide()" aria-label="Next sample page" class="comic-btn absolute right-2.5 sm:right-4 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-comic-gold hover:bg-amber-400 text-comic-ink font-comic font-bold text-2xl sm:text-3xl flex items-center justify-center">
+              ›
+            </button>
+          </div>
+
+          <!-- Clickable Horizontal Thumbnail Strip -->
+          <div class="pt-1">
+            <div id="thumbnailStrip" class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar py-1.5 px-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- VIEW B: FULL WRAP COVER INSPECTOR -->
+        <div id="fullCoverView" class="hidden space-y-4">
+          <div class="bg-white border-[2.5px] border-comic-ink rounded-xl px-4 py-2.5 shadow-comic-sm flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-comic-ink">Full Hardcover Edition Artwork</span>
+            <span id="coverFileLabel" class="text-[11px] font-bold text-slate-500">images/maths-cover.jpg</span>
+          </div>
+
+          <div id="fullCoverContainer" class="bg-slate-900 border-[3px] border-comic-ink rounded-2xl shadow-comic overflow-hidden p-3 sm:p-5 flex items-center justify-center min-h-[340px] sm:min-h-[440px]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Modal Footer with Direct Lulu Bookstore CTA -->
+      <div class="bg-comic-cream border-t-[3px] border-comic-ink px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <p class="text-xs font-bold text-slate-700 text-center sm:text-left">
+          Official hardcover &amp; print editions fulfilled worldwide via Lulu Bookstore.
+        </p>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button type="button" onclick="closeLookInside()" class="comic-btn bg-white hover:bg-slate-100 text-comic-ink font-extrabold text-xs uppercase px-4 py-3 rounded-xl">
+            Close
+          </button>
+          <a id="modalBuyLuluBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial comic-btn bg-comic-crimson hover:bg-red-700 text-white font-comic font-bold text-base px-6 py-2.5 rounded-xl inline-flex items-center justify-center gap-2">
+            <span>Buy This Book on Lulu</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 8. SCHOOL & YOUTH CLUB PACK INQUIRY MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="schoolModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-comic-ink/80 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="comic-panel bg-comic-paper rounded-3xl max-w-lg w-full overflow-hidden relative">
+      <div class="px-6 py-4 bg-comic-gold border-b-[3px] border-comic-ink flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-comic-ink/80 block">Schools &amp; Youth Clubs</span>
+          <h3 class="font-comic font-bold text-2xl text-comic-ink">Request School / Club Pack</h3>
+        </div>
+        <button type="button" onclick="closeSchoolModal()" aria-label="Close school modal" class="comic-btn bg-white w-9 h-9 rounded-xl font-extrabold text-comic-ink">✕</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
+          Share your school, library, or youth club details and which Hallel Comics editions you need—our team will reply with classroom pack options.
+        </p>
+
+        <form id="schoolInquiryForm" class="space-y-3">
+          <input id="schoolNameInput" type="text" required placeholder="School, Club, or Coordinator Name" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-[2.5px] border-comic-ink text-xs sm:text-sm font-medium focus:outline-none" />
+          <input id="schoolEmailInput" type="email" required placeholder="Official Email Address" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-[2.5px] border-comic-ink text-xs sm:text-sm font-medium focus:outline-none" />
+          <textarea id="schoolNotesInput" rows="3" required placeholder="Which books are you interested in (e.g., Super Mathematics Heroes, Super Code Kids! Trilogy, Super Teen Life) and estimated quantity?" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-[2.5px] border-comic-ink text-xs sm:text-sm font-medium focus:outline-none"></textarea>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" class="flex-1 comic-btn bg-comic-emerald hover:bg-green-700 text-white font-comic font-bold text-base py-3 rounded-xl">
+              Send Pack Request →
+            </button>
+            <a href="mailto:hello@hallelcomics.com?subject=School%20%2F%20Club%20Pack%20Inquiry%20-%20Hallel%20Comics" class="comic-btn bg-white hover:bg-comic-cream text-comic-ink font-extrabold text-xs uppercase px-4 py-3.5 rounded-xl">
+              Direct Email
+            </a>
+          </div>
+        </form>
+
+        <div id="schoolConfirmationBox" class="hidden p-4 rounded-2xl bg-comic-navy text-white border-[2.5px] border-comic-ink text-xs leading-relaxed">
+          <div class="font-comic font-bold text-lg text-comic-gold mb-1">Request Ready!</div>
+          <p id="schoolConfirmationMsg"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 9. CENTRALIZED DATA & INTERACTIVE MULTI-PAGE SLIDER SCRIPT            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Exact Official Lulu Bookstore URLs
+    const LULU_LINKS = {
+      storefront: 'https://www.lulu.com/search?contributor=Hallel+Comics',
+      superMathsKids: 'https://www.lulu.com/shop/hallel-comics/super-mathematics-heroes/hardcover/product-rm266ng.html?page=1&pageSize=4',
+      superCodeHtml: 'https://www.lulu.com/shop/hallel-comics/super-codes-kids-html/hardcover/product-84qed6e.html?page=1&pageSize=4',
+      superCodeCss: 'https://www.lulu.com/shop/hallel-comics/super-codes-kids-css/hardcover/product-zmv6vjk.html?page=1&pageSize=4',
+      superCodeJs: 'https://www.lulu.com/shop/hallel-comics/super-codes-kids/hardcover/product-e72ygdn.html?page=1&pageSize=4',
+      superTeenLife: 'https://www.lulu.com/shop/hallel-comics/super-teens-life/hardcover/product-2mgz96k.html?page=1&pageSize=4'
+    };
+
+    // Shared 6-page sample episode for the Super Code Kids! Trilogy
+    const CODE_SAMPLE_PAGES = [
+      { src: 'images/code-p1.jpg', caption: 'Meet Mr. Tag — Interactive Forms Hero' },
+      { src: 'images/code-p2.jpg', caption: 'How Radio Buttons Work: type, name & value' },
+      { src: 'images/code-p3.jpg', caption: 'The Favorite Color Single-Choice Problem' },
+      { src: 'images/code-p4.jpg', caption: 'Mr. Tag Breaks Down Radio Button Grouping' },
+      { src: 'images/code-p5.jpg', caption: 'Building Multiple Choice Groups in Real Code' },
+      { src: 'images/code-p6.jpg', caption: 'Memory Trick Box & Hands-On Coding Drills' }
+    ];
+
+    // Complete 5-Book Catalog with Clean images/ Relative File Paths
+    const BOOKS = [
+      {
+        id: 'super-maths-heroes',
+        title: 'Super Mathematics Heroes',
+        ageBadge: 'Ages 5–16',
+        headerBg: 'bg-comic-orange text-white',
+        badgeBg: 'bg-comic-gold text-comic-ink',
+        accentFallbackBg: 'bg-comic-orange',
+        coverImg: 'images/maths-cover.jpg',
+        isWrapSpread: false,
+        luluUrl: LULU_LINKS.superMathsKids,
+        benefit: 'Core math topics—geometry, fractions, algebra, and percentages—taught step by step through colorful superhero adventures instead of dry memorization.',
+        samplePages: [
+          { src: 'images/maths-p1.jpg', caption: 'Meet Ms. Diameter — Geometry Hero Intro' },
+          { src: 'images/maths-p2.jpg', caption: 'The 5-Inch Radius Cake Challenge' },
+          { src: 'images/maths-p3.jpg', caption: 'Ms. Diameter Explains Radius vs. Diameter' },
+          { src: 'images/maths-p4.jpg', caption: 'Solving the 10-Inch Diameter Together' },
+          { src: 'images/maths-p5.jpg', caption: 'Memory Trick Box & Practice Exercises' }
+        ]
+      },
+      {
+        id: 'super-code-html',
+        title: 'Super Code Kids! Part One: HTML',
+        ageBadge: 'Ages 10–17',
+        headerBg: 'bg-comic-emerald text-white',
+        badgeBg: 'bg-lime-300 text-comic-ink',
+        accentFallbackBg: 'bg-comic-emerald',
+        coverImg: 'images/code-html-cover.png',
+        isWrapSpread: true,
+        luluUrl: LULU_LINKS.superCodeHtml,
+        benefit: 'Teaches the structure and building blocks of real websites step by step—turning passive screen time into hands-on coding confidence.',
+        samplePages: CODE_SAMPLE_PAGES
+      },
+      {
+        id: 'super-code-css',
+        title: 'Super Code Kids! Part Two: CSS',
+        ageBadge: 'Ages 10–17',
+        headerBg: 'bg-comic-cyan text-white',
+        badgeBg: 'bg-sky-200 text-comic-ink',
+        accentFallbackBg: 'bg-comic-cyan',
+        coverImg: 'images/code-css-cover.png',
+        isWrapSpread: true,
+        luluUrl: LULU_LINKS.superCodeCss,
+        benefit: 'Colors, layouts, styling, and visual web design made simple—empowering kids to style webpages like a true digital creator.',
+        samplePages: CODE_SAMPLE_PAGES
+      },
+      {
+        id: 'super-code-js',
+        title: 'Super Code Kids! Part Three: JavaScript',
+        ageBadge: 'Ages 10–17',
+        headerBg: 'bg-comic-orange text-white',
+        badgeBg: 'bg-amber-200 text-comic-ink',
+        accentFallbackBg: 'bg-comic-orange',
+        coverImg: 'images/code-js-cover.png',
+        isWrapSpread: true,
+        luluUrl: LULU_LINKS.superCodeJs,
+        benefit: 'Logic, variables, and interactive behavior that bring websites and games to life—explained through relatable comic missions.',
+        samplePages: CODE_SAMPLE_PAGES
+      },
+      {
+        id: 'super-teen-life',
+        title: 'Super Teen Life',
+        ageBadge: 'Ages 13–19',
+        headerBg: 'bg-comic-purple text-white',
+        badgeBg: 'bg-teal-200 text-comic-ink',
+        accentFallbackBg: 'bg-comic-purple',
+        coverImg: 'images/teen-cover.png',
+        isWrapSpread: true,
+        luluUrl: LULU_LINKS.superTeenLife,
+        benefit: 'Real-world guidance on emotions, self-confidence, digital balance, and smart teen decisions—told through relatable stories, never lectures.',
+        samplePages: [
+          { src: 'images/teen-p1.jpg', caption: 'Super Power 02: Handling Breakouts & Self-Image' },
+          { src: 'images/teen-p2.jpg', caption: 'Confidence 100%: Self-Love & Patience' },
+          { src: 'images/teen-p3.jpg', caption: 'Super Power 05: Growth Tips — Focus, Not Fun!' },
+          { src: 'images/teen-p4.jpg', caption: 'Internet as Candy for the Mind: Smart Balance' }
+        ]
+      }
+    ];
+
+    // Modal Slider State
+    let currentBook = null;
+    let currentSlideIndex = 0;
+    let currentViewMode = 'pages'; // 'pages' or 'cover'
+    let touchStartX = 0;
+
+    // Graceful Fallback Helpers (No broken browser image icons)
+    function handleCoverFallback(imgEl, expectedPath, titleText, bgClass) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="w-full h-full ${bgClass} text-white p-3 flex flex-col items-center justify-center text-center select-none">
+          <span class="px-2 py-0.5 rounded bg-comic-ink text-comic-gold text-[9px] font-extrabold uppercase mb-1.5">Cover Ready</span>
+          <span class="font-comic font-bold text-sm leading-tight">${titleText}</span>
+          <code class="mt-2 px-1.5 py-0.5 rounded bg-black/40 text-[9px] font-mono text-amber-200 break-all">${expectedPath}</code>
+        </div>
+      `;
+    }
+
+    function handlePageFallback(imgEl, expectedPath, captionText) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="w-full max-w-md aspect-[3/4] rounded-xl bg-comic-paper border-[3px] border-comic-ink p-6 flex flex-col items-center justify-center text-center shadow-comic">
+          <span class="px-3 py-1 rounded-lg bg-comic-gold border-2 border-comic-ink text-xs font-extrabold uppercase text-comic-ink mb-3">
+            Comic Sample Page Placeholder
+          </span>
+          <p class="font-comic font-bold text-xl text-comic-ink leading-snug mb-2">
+            ${captionText}
+          </p>
+          <p class="text-xs font-semibold text-slate-600 mb-3">
+            Place your image file at this path for live display:
+          </p>
+          <code class="px-3 py-1.5 rounded-lg bg-comic-ink text-comic-gold text-xs font-bold break-all">
+            ${expectedPath}
+          </code>
+        </div>
+      `;
+    }
+
+    function handleThumbFallback(imgEl, pageNumber) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      parent.innerHTML = `
+        <div class="w-full h-full bg-slate-800 text-comic-gold flex flex-col items-center justify-center text-center p-1">
+          <span class="font-comic font-bold text-xs">P${pageNumber}</span>
+        </div>
+      `;
+    }
+
+    // Sync Global Storefront Links
+    function syncStorefrontLinks() {
+      ['navStorefrontBtn', 'collectionStorefrontBtn', 'footerStorefrontBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = LULU_LINKS.storefront;
+      });
+    }
+
+    // Render the 5-Book Grid
+    function renderBooksGrid() {
+      const grid = document.getElementById('booksGrid');
+      grid.innerHTML = BOOKS.map(book => `
+        <article class="comic-panel comic-panel-hover bg-white rounded-3xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <!-- Top Strip with Age Badge -->
+            <div class="${book.headerBg} border-b-[3px] border-comic-ink px-5 py-2.5 flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider">Hallel Comics</span>
+              <span class="px-2.5 py-0.5 rounded-md ${book.badgeBg} border-2 border-comic-ink text-xs font-extrabold">${book.ageBadge}</span>
+            </div>
+
+            <!-- Upright Front Cover with Interactive 'Look Inside (X Pages)' Overlay -->
+            <div class="p-5 bg-comic-cream/70 border-b-[3px] border-comic-ink flex justify-center">
+              <button
+                type="button"
+                onclick="openLookInside('${book.id}', 'pages', 0)"
+                class="group relative w-48 sm:w-52 aspect-[3/4] rounded-2xl border-[3px] border-comic-ink shadow-comic overflow-hidden bg-white focus:outline-none"
+                aria-label="Look inside ${book.title}"
+              >
+                <img
+                  src="${book.coverImg}"
+                  alt="${book.title} Cover"
+                  class="w-full h-full ${book.isWrapSpread ? 'object-cover object-right' : 'object-cover object-top'} transition-transform duration-300 group-hover:scale-105"
+                  onerror="handleCoverFallback(this, '${book.coverImg}', '${book.title.replace(/'/g, "\\'")}', '${book.accentFallbackBg}')"
+                />
+                <!-- Interactive Look Inside Badge Overlay -->
+                <div class="absolute inset-x-2 bottom-2.5 py-1.5 px-2.5 rounded-xl bg-comic-ink/90 group-hover:bg-comic-gold text-white group-hover:text-comic-ink border-2 border-comic-ink transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wide">
+                    Look Inside (${book.samplePages.length} Pages)
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Bold Title + Punchy Parent-Benefit Sentence -->
+            <div class="p-6">
+              <h3 class="font-comic font-bold text-2xl text-comic-ink leading-tight">
+                ${book.title}
+              </h3>
+              <p class="mt-2.5 text-sm font-medium text-slate-700 leading-relaxed">
+                ${book.benefit}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Action Buttons: Look Inside + Direct Buy on Lulu -->
+          <div class="px-6 pb-6 pt-1 flex items-center gap-3">
+            <button
+              type="button"
+              onclick="openLookInside('${book.id}', 'pages', 0)"
+              class="flex-1 comic-btn bg-white hover:bg-comic-cream text-comic-ink font-extrabold text-xs uppercase py-3 rounded-xl"
+            >
+              Look Inside
+            </button>
+            <a
+              href="${book.luluUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 comic-btn bg-comic-gold hover:bg-amber-400 text-comic-ink font-extrabold text-xs uppercase py-3 rounded-xl inline-flex items-center justify-center gap-1"
+            >
+              <span>Buy on Lulu</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Open Look Inside Modal
+    function openLookInside(bookId, mode = 'pages', startIndex = 0) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+
+      currentBook = book;
+      currentSlideIndex = startIndex;
+      currentViewMode = mode;
+
+      // Populate Header & Direct Lulu Footer CTA
+      document.getElementById('modalAgeBadge').textContent = book.ageBadge;
+      document.getElementById('modalBookTitle').textContent = book.title;
+      document.getElementById('tabSamplePages').textContent = `Sample Pages (${book.samplePages.length})`;
+      document.getElementById('modalBuyLuluBtn').href = book.luluUrl;
+
+      // Populate Full Wrap Cover View
+      document.getElementById('coverFileLabel').textContent = book.coverImg;
+      document.getElementById('fullCoverContainer').innerHTML = `
+        <img
+          src="${book.coverImg}"
+          alt="${book.title} Full Cover Artwork"
+          class="max-h-[65vh] w-auto max-w-full rounded-xl border-2 border-white/20 object-contain"
+          onerror="handlePageFallback(this, '${book.coverImg}', '${book.title.replace(/'/g, "\\'")} — Full Cover Artwork')"
+        />
+      `;
+
+      switchModalView(mode);
+      renderThumbnails();
+      renderActiveSlide();
+
+      document.getElementById('lookInsideModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    // Close Look Inside Modal
+    function closeLookInside() {
+      document.getElementById('lookInsideModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Switch Between Sample Pages Slider & Full Wrap Cover
+    function switchModalView(mode) {
+      currentViewMode = mode;
+      const pagesView = document.getElementById('samplePagesView');
+      const coverView = document.getElementById('fullCoverView');
+      const tabPages = document.getElementById('tabSamplePages');
+      const tabCover = document.getElementById('tabFullCover');
+
+      if (mode === 'pages') {
+        pagesView.classList.remove('hidden');
+        coverView.classList.add('hidden');
+        tabPages.className = 'px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-comic-ink text-comic-gold';
+        tabCover.className = 'px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-white text-comic-ink hover:bg-comic-cream';
+      } else {
+        pagesView.classList.add('hidden');
+        coverView.classList.remove('hidden');
+        tabCover.className = 'px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-comic-ink text-comic-gold';
+        tabPages.className = 'px-3 py-1.5 text-xs font-extrabold uppercase transition-colors bg-white text-comic-ink hover:bg-comic-cream';
+      }
+    }
+
+    // Render Active Comic Sample Slide
+    function renderActiveSlide() {
+      if (!currentBook) return;
+      const total = currentBook.samplePages.length;
+      const page = currentBook.samplePages[currentSlideIndex];
+
+      document.getElementById('pageIndicatorText').textContent = `Page ${currentSlideIndex + 1} of ${total}`;
+      document.getElementById('pageCaptionText').textContent = page.caption;
+
+      const container = document.getElementById('activeSlideContainer');
+      container.innerHTML = `
+        <img
+          src="${page.src}"
+          alt="${currentBook.title} — ${page.caption}"
+          class="max-h-[62vh] w-auto max-w-full rounded-xl border-2 border-white/15 object-contain shadow-lg"
+          onerror="handlePageFallback(this, '${page.src}', '${page.caption.replace(/'/g, "\\'")}')"
+        />
+      `;
+
+      // Highlight active thumbnail
+      const thumbs = document.querySelectorAll('[data-thumb-idx]');
+      thumbs.forEach((btn, idx) => {
+        if (idx === currentSlideIndex) {
+          btn.classList.add('ring-4', 'ring-comic-gold', '-translate-y-1');
+          btn.classList.remove('opacity-70');
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else {
+          btn.classList.remove('ring-4', 'ring-comic-gold', '-translate-y-1');
+          btn.classList.add('opacity-70');
+        }
+      });
+    }
+
+    // Render Horizontal Thumbnail Strip
+    function renderThumbnails() {
+      if (!currentBook) return;
+      const strip = document.getElementById('thumbnailStrip');
+      strip.innerHTML = currentBook.samplePages.map((page, idx) => `
+        <button
+          type="button"
+          data-thumb-idx="${idx}"
+          onclick="goToSlide(${idx})"
+          aria-label="Jump to Page ${idx + 1}: ${page.caption}"
+          class="relative w-14 sm:w-16 aspect-[3/4] rounded-lg border-2 border-comic-ink overflow-hidden bg-slate-800 shrink-0 transition-all hover:opacity-100 focus:outline-none"
+        >
+          <img
+            src="${page.src}"
+            alt="Page ${idx + 1} Thumbnail"
+            class="w-full h-full object-cover"
+            onerror="handleThumbFallback(this, ${idx + 1})"
+          />
+          <span class="absolute bottom-0.5 right-0.5 px-1 rounded bg-comic-ink/90 text-comic-gold text-[9px] font-extrabold">
+            ${idx + 1}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function goToSlide(index) {
+      if (!currentBook) return;
+      const total = currentBook.samplePages.length;
+      currentSlideIndex = (index + total) % total;
+      renderActiveSlide();
+    }
+
+    function nextSlide() {
+      goToSlide(currentSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentSlideIndex - 1);
+    }
+
+    // School & Youth Club Pack Modal Controls
+    function openSchoolModal() {
+      document.getElementById('schoolModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeSchoolModal() {
+      document.getElementById('schoolModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Initialize Page Events
+    document.addEventListener('DOMContentLoaded', () => {
+      syncStorefrontLinks();
+      renderBooksGrid();
+
+      // Backdrop click closes modals
+      document.getElementById('lookInsideModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lookInsideModal') closeLookInside();
+      });
+
+      document.getElementById('schoolModal').addEventListener('click', (e) => {
+        if (e.target.id === 'schoolModal') closeSchoolModal();
+      });
+
+      // Keyboard Navigation (Left, Right, Escape)
+      document.addEventListener('keydown', (e) => {
+        const lookModalOpen = !document.getElementById('lookInsideModal').classList.contains('hidden');
+        const schoolModalOpen = !document.getElementById('schoolModal').classList.contains('hidden');
+
+        if (e.key === 'Escape') {
+          if (lookModalOpen) closeLookInside();
+          if (schoolModalOpen) closeSchoolModal();
+        } else if (lookModalOpen && currentViewMode === 'pages') {
+          if (e.key === 'ArrowRight') nextSlide();
+          if (e.key === 'ArrowLeft') prevSlide();
+        }
+      });
+
+      // Touch Swipe Support on Sample Page Slider
+      const touchZone = document.getElementById('sliderTouchZone');
+      touchZone.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      touchZone.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      // School Inquiry Form Submission
+      document.getElementById('schoolInquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const schoolName = document.getElementById('schoolNameInput').value.trim();
+        const schoolEmail = document.getElementById('schoolEmailInput').value.trim();
+        const schoolNotes = document.getElementById('schoolNotesInput').value.trim();
+
+        document.getElementById('schoolConfirmationMsg').textContent =
+          `Thank you, ${schoolName}! Your classroom pack request (${schoolNotes}) has been prepared. We will reach out to ${schoolEmail} shortly.`;
+        document.getElementById('schoolConfirmationBox').classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
